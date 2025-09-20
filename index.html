@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Bahasa Arab Interaktif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            text-align: right;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">📚 Pak Januar : Belajar Bahasa Arab</h1>
+            <p class="text-gray-600 text-lg">Pelajari Isim Istifham, Isim Mufrodz, dan Isim Mutsanna</p>
+            <div class="mt-4 bg-white rounded-full p-1 inline-flex shadow-lg">
+                <div class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                    Progress: <span id="progress-text">0/0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center mb-8 gap-2">
+            <button onclick="showTab('istifham')" id="tab-istifham" class="tab-active px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg">
+                🤔 Isim Istifham
+            </button>
+            <button onclick="showTab('mufrodz')" id="tab-mufrodz" class="bg-white text-gray-700 px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
+                👤 Isim Mufrodz
+            </button>
+            <button onclick="showTab('mutsanna')" id="tab-mutsanna" class="bg-white text-gray-700 px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
+                👥 Isim Mutsanna
+            </button>
+            <button onclick="showTab('spiritual')" id="tab-spiritual" class="bg-white text-gray-700 px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
+                🤲 Kosa Kata Spiritual
+            </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="max-w-2xl mx-auto mb-8">
+            <div class="bg-white rounded-full p-1 shadow-inner">
+                <div id="progress-bar" class="progress-bar bg-gradient-to-r from-green-400 to-blue-500 h-3 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div id="content-container" class="max-w-6xl mx-auto">
+            <!-- Isim Istifham Section -->
+            <div id="istifham-content" class="tab-content">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">🤔 Isim Istifham</h2>
+                    <p class="text-gray-600">Kata tanya dalam bahasa Arab</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="istifham-cards"></div>
+                <!-- Quiz per tab -->
+                <div class="max-w-2xl mx-auto mt-10 bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold text-center mb-4 text-gray-800">🎯 Kuis Isim Istifham</h3>
+                    <div id="quiz-istifham" class="text-center">
+                        <button onclick="startTabQuiz('istifham')" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-bold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                            Mulai Kuis (6 Soal) 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isim Mufrodz Section -->
+            <div id="mufrodz-content" class="tab-content hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">👤 Isim Mufrodz</h2>
+                    <p class="text-gray-600">Kata benda tunggal dalam bahasa Arab</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="mufrodz-cards"></div>
+                <!-- Quiz per tab -->
+                <div class="max-w-2xl mx-auto mt-10 bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold text-center mb-4 text-gray-800">🎯 Kuis Isim Mufrodz</h3>
+                    <div id="quiz-mufrodz" class="text-center">
+                        <button onclick="startTabQuiz('mufrodz')" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-bold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                            Mulai Kuis (8+ Soal) 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isim Mutsanna Section -->
+            <div id="mutsanna-content" class="tab-content hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">👥 Isim Mutsanna</h2>
+                    <p class="text-gray-600">Kata benda dual (dua) dalam bahasa Arab</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="mutsanna-cards"></div>
+                <!-- Quiz per tab -->
+                <div class="max-w-2xl mx-auto mt-10 bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold text-center mb-4 text-gray-800">🎯 Kuis Isim Mutsanna</h3>
+                    <div id="quiz-mutsanna" class="text-center">
+                        <button onclick="startTabQuiz('mutsanna')" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-bold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                            Mulai Kuis (8+ Soal) 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spiritual Section -->
+            <div id="spiritual-content" class="tab-content hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">🤲 Kosa Kata Spiritual</h2>
+                    <p class="text-gray-600">Kosa kata yang berkaitan dengan spiritualitas dan keagamaan</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="spiritual-cards"></div>
+                <!-- Quiz per tab -->
+                <div class="max-w-2xl mx-auto mt-10 bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold text-center mb-4 text-gray-800">🎯 Kuis Kosa Kata Spiritual</h3>
+                    <div id="quiz-spiritual" class="text-center">
+                        <button onclick="startTabQuiz('spiritual')" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-bold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                            Mulai Kuis (10 Soal) 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div class="max-w-2xl mx-auto mt-12 bg-white rounded-2xl shadow-xl p-8">
+            <h3 class="text-2xl font-bold text-center mb-6 text-gray-800">🎯 Kuis Interaktif (Semua Kartu)</h3>
+            <div id="quiz-container" class="text-center">
+                <button onclick="startQuiz()" class="bg-gradient-to-r from-indigo-500 to-blue-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:from-indigo-600 hover:to-blue-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                    Mulai Kuis Semua Kategori 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data pembelajaran
+        const data = {
+            istifham: [
+                { arabic: "مَا", latin: "maa", meaning: "apa" },
+                { arabic: "مَنْ", latin: "man", meaning: "siapa" },
+                { arabic: "أَيْنَ", latin: "aina", meaning: "dimana" },
+                { arabic: "مَتَى", latin: "mataa", meaning: "kapan" },
+                { arabic: "كَيْفَ", latin: "kaifa", meaning: "bagaimana" },
+                { arabic: "لِمَاذَا", latin: "limaadzaa", meaning: "mengapa" },
+                { arabic: "كَمْ", latin: "kam", meaning: "berapa" },
+                { arabic: "أَيُّ", latin: "ayyu", meaning: "yang mana" }
+            ],
+            mufrodz: [
+                { arabic: "كِتَابٌ", latin: "kitaabun", meaning: "buku" },
+                { arabic: "قَلَمٌ", latin: "qalamun", meaning: "pena" },
+                { arabic: "بَيْتٌ", latin: "baitun", meaning: "rumah" },
+                { arabic: "رَجُلٌ", latin: "rajulun", meaning: "laki-laki" },
+                { arabic: "امْرَأَةٌ", latin: "imra'atun", meaning: "perempuan" },
+                { arabic: "طَالِبٌ", latin: "taalibun", meaning: "siswa" },
+                { arabic: "مُعَلِّمٌ", latin: "mu'allimun", meaning: "guru" },
+                { arabic: "مَسْجِدٌ", latin: "masjidun", meaning: "masjid" },
+                { arabic: "مِرْوَحَةٌ", latin: "mirwahah", meaning: "kipas angin" },
+                { arabic: "مَكْتَبٌ", latin: "maktabun", meaning: "meja" },
+                { arabic: "كُرْسِيٌّ", latin: "kursiyyun", meaning: "kursi" },
+                { arabic: "سَبُّورَةٌ", latin: "sabbuurah", meaning: "papan tulis" },
+                { arabic: "مَدْرَسَةٌ", latin: "madrasah", meaning: "sekolah" },
+                { arabic: "مِصْبَاحٌ", latin: "misbaahun", meaning: "lampu" }
+            ],
+            mutsanna: [
+                { arabic: "كِتَابَانِ", latin: "kitaabaani", meaning: "dua buku" },
+                { arabic: "قَلَمَانِ", latin: "qalamaani", meaning: "dua pena" },
+                { arabic: "بَيْتَانِ", latin: "baitaani", meaning: "dua rumah" },
+                { arabic: "رَجُلَانِ", latin: "rajulaani", meaning: "dua laki-laki" },
+                { arabic: "امْرَأَتَانِ", latin: "imra'ataani", meaning: "dua perempuan" },
+                { arabic: "طَالِبَانِ", latin: "taalibaani", meaning: "dua siswa" },
+                { arabic: "مُعَلِّمَانِ", latin: "mu'allimaani", meaning: "dua guru" },
+                { arabic: "مَسْجِدَانِ", latin: "masjidaani", meaning: "dua masjid" },
+                { arabic: "مِرْوَحَتَانِ", latin: "mirwahataan", meaning: "dua kipas angin" },
+                { arabic: "مَكْتَبَانِ", latin: "maktabaani", meaning: "dua meja" },
+                { arabic: "كُرْسِيَّانِ", latin: "kursiyyaani", meaning: "dua kursi" },
+                { arabic: "سَبُّورَتَانِ", latin: "sabbuurataani", meaning: "dua papan tulis" },
+                { arabic: "مَدْرَسَتَانِ", latin: "madrasataani", meaning: "dua sekolah" },
+                { arabic: "مِصْبَاحَانِ", latin: "misbaahaani", meaning: "dua lampu" }
+            ],
+            spiritual: [
+                { arabic: "رُوحٌ", latin: "ruuhun", meaning: "jiwa" },
+                { arabic: "إِيمَانٌ", latin: "iimaanun", meaning: "kepercayaan" },
+                { arabic: "صَبْرٌ", latin: "sabrun", meaning: "kesabaran" },
+                { arabic: "شُكْرٌ", latin: "syukrun", meaning: "rasa syukur" },
+                { arabic: "نَفْسٌ", latin: "nafsun", meaning: "diri" },
+                { arabic: "ذِكْرُ اللهِ", latin: "dzikrullaahi", meaning: "mengingat Allah" },
+                { arabic: "دُعَاءٌ", latin: "du'aa'un", meaning: "doa" },
+                { arabic: "إِخْلَاصٌ", latin: "ikhlashun", meaning: "ketulusan" },
+                { arabic: "هِدَايَةُ اللهِ", latin: "hidaayatullaahi", meaning: "petunjuk dari Allah" },
+                { arabic: "رَحْمَةُ اللهِ", latin: "rahmatullaahi", meaning: "kasih sayang Allah" }
+            ]
+        };
+
+        let currentTab = 'istifham';
+        let studiedCards = new Set();
+        let quizActive = false;
+        let currentQuizIndex = 0;
+        let quizData = [];
+
+        // Initialize app
+        function init() {
+            showTab('istifham');
+            updateProgress();
+        }
+
+        // Show tab content
+        function showTab(tabName) {
+            currentTab = tabName;
+            
+            // Update tab buttons
+            document.querySelectorAll('[id^="tab-"]').forEach(tab => {
+                tab.className = 'bg-white text-gray-700 px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl';
+            });
+            document.getElementById(`tab-${tabName}`).className = 'tab-active px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg';
+
+            // Show content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`${tabName}-content`).classList.remove('hidden');
+
+            // Render cards
+            renderCards(tabName);
+            updateProgress();
+        }
+
+        // Render cards for current tab
+        function renderCards(tabName) {
+            const container = document.getElementById(`${tabName}-cards`);
+            const items = data[tabName];
+            
+            container.innerHTML = items.map((item, index) => `
+                <div class="card-hover bg-white rounded-2xl shadow-lg p-6 cursor-pointer border-2 border-transparent hover:border-indigo-200" 
+                     onclick="studyCard('${tabName}', ${index})" 
+                     id="card-${tabName}-${index}">
+                    <div class="text-center">
+                        <div class="arabic-text text-4xl font-bold text-indigo-600 mb-3">${item.arabic}</div>
+                        <div class="text-lg font-medium text-gray-700 mb-2">${item.latin}</div>
+                        <div class="text-gray-600 text-base">${item.meaning}</div>
+                        <div class="mt-4">
+                            <span class="inline-block w-3 h-3 rounded-full bg-gray-300" id="status-${tabName}-${index}"></span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Study a card
+        function studyCard(tabName, index) {
+            const cardId = `${tabName}-${index}`;
+            studiedCards.add(cardId);
+            
+            // Update card appearance
+            const card = document.getElementById(`card-${tabName}-${index}`);
+            const status = document.getElementById(`status-${tabName}-${index}`);
+            
+            card.classList.add('border-green-300', 'bg-green-50');
+            status.className = 'inline-block w-3 h-3 rounded-full bg-green-500';
+            
+            // Add animation
+            card.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 200);
+            
+            updateProgress();
+        }
+
+        // Update progress
+        function updateProgress() {
+            const totalCards = Object.values(data).flat().length;
+            const studiedCount = studiedCards.size;
+            const percentage = (studiedCount / totalCards) * 100;
+            
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `${studiedCount}/${totalCards}`;
+        }
+
+        // Start quiz (all studied)
+        function startQuiz() {
+            if (studiedCards.size === 0) {
+                alert('Pelajari beberapa kartu terlebih dahulu sebelum memulai kuis! 📚');
+                return;
+            }
+
+            quizActive = true;
+            currentQuizIndex = 0;
+            
+            // Prepare quiz data from studied cards
+            quizData = [];
+            studiedCards.forEach(cardId => {
+                const [tabName, index] = cardId.split('-');
+                quizData.push({
+                    ...data[tabName][parseInt(index)],
+                    category: tabName
+                });
+            });
+            
+            // Shuffle quiz data
+            quizData = quizData.sort(() => Math.random() - 0.5);
+            
+            showQuizQuestion();
+        }
+
+        // Start quiz per tab (>=6 soal)
+        function startTabQuiz(tabName) {
+            const items = data[tabName];
+            if (!items || items.length < 6) {
+                alert('Jumlah kartu pada kategori ini kurang dari 6.');
+                return;
+            }
+            quizActive = true;
+            currentQuizIndex = 0;
+
+            // Ambil minimal 6 soal acak, atau semua jika lebih banyak
+            const pool = [...items];
+            pool.sort(() => Math.random() - 0.5);
+            const count = Math.max(6, Math.min(10, pool.length));
+            quizData = pool.slice(0, count).map(it => ({...it, category: tabName}));
+
+            showTabQuizQuestion(tabName);
+        }
+
+        function showTabQuizQuestion(tabName) {
+            if (currentQuizIndex >= quizData.length) {
+                endTabQuiz(tabName);
+                return;
+            }
+            const question = quizData[currentQuizIndex];
+            const options = generateOptions(question);
+
+            const target = document.getElementById(`quiz-${tabName}`);
+            target.innerHTML = `
+                <div class="mb-4">
+                    <div class="text-sm text-gray-500 mb-2">Pertanyaan ${currentQuizIndex + 1} dari ${quizData.length}</div>
+                    <div class="arabic-text text-5xl font-bold text-indigo-600 mb-4">${question.arabic}</div>
+                    <div class="text-lg text-gray-700 mb-6">Apa arti dari kata di atas?</div>
+                </div>
+                <div class="space-y-3 text-left">
+                    ${options.map(option => `
+                        <button data-answer="${option.replace(/\"/g, '&quot;')}" onclick="checkTabAnswerEl('${tabName}', this)"
+                                class="w-full p-4 bg-gray-50 hover:bg-indigo-50 rounded-xl border-2 border-transparent hover:border-indigo-200 transition-all duration-300">
+                            ${option}
+                        </button>
+                    `).join('')}
+                </div>`;
+        }
+
+        function checkTabAnswerEl(tabName, btn) {
+            const selected = btn.getAttribute('data-answer');
+            const correct = quizData[currentQuizIndex].meaning;
+            const isCorrect = selected === correct;
+            const target = document.getElementById(`quiz-${tabName}`);
+            target.innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">${isCorrect ? '✅' : '❌'}</div>
+                    <div class="text-2xl font-bold mb-4 ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                        ${isCorrect ? 'Benar!' : 'Salah!'}
+                    </div>
+                    <div class="text-lg text-gray-700 mb-6">
+                        Jawaban yang benar: <strong>${correct}</strong>
+                    </div>
+                    <button onclick=\"nextTabQuestion('${tabName}')\" 
+                            class=\"bg-gradient-to-r from-blue-500 to-purple-500 text-white px-8 py-3 rounded-xl font-bold hover:from-blue-600 hover:to-purple-600 transition-all duration-300\">
+                        ${currentQuizIndex + 1 >= quizData.length ? 'Selesai' : 'Lanjut'} →
+                    </button>
+                </div>`;
+        }
+
+        function nextTabQuestion(tabName) {
+            currentQuizIndex++;
+            showTabQuizQuestion(tabName);
+        }
+
+        function endTabQuiz(tabName) {
+            const target = document.getElementById(`quiz-${tabName}`);
+            target.innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <div class="text-2xl font-bold text-green-600 mb-4">Kuis ${tabName.charAt(0).toUpperCase() + tabName.slice(1)} Selesai!</div>
+                    <div class="text-lg text-gray-700 mb-6">
+                        Anda telah menyelesaikan ${quizData.length} pertanyaan!
+                    </div>
+                    <button onclick=\"startTabQuiz('${tabName}')\" 
+                            class=\"bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-xl font-bold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 mr-4\">
+                        Ulangi Kuis 🔄
+                    </button>
+                </div>`;
+        }
+
+        // Show quiz question
+        function showQuizQuestion() {
+            if (currentQuizIndex >= quizData.length) {
+                endQuiz();
+                return;
+            }
+
+            const question = quizData[currentQuizIndex];
+            const options = generateOptions(question);
+            
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="mb-6">
+                    <div class="text-sm text-gray-500 mb-2">Pertanyaan ${currentQuizIndex + 1} dari ${quizData.length}</div>
+                    <div class="arabic-text text-5xl font-bold text-indigo-600 mb-4">${question.arabic}</div>
+                    <div class="text-lg text-gray-700 mb-6">Apa arti dari kata di atas?</div>
+                </div>
+                <div class="space-y-3">
+                    ${options.map((option, index) => `
+                        <button onclick="checkAnswer('${option}', '${question.meaning}')" 
+                                class="w-full p-4 text-left bg-gray-50 hover:bg-indigo-50 rounded-xl border-2 border-transparent hover:border-indigo-200 transition-all duration-300">
+                            ${option}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Generate quiz options
+        function generateOptions(correctAnswer) {
+            const allMeanings = Object.values(data).flat().map(item => item.meaning);
+            const wrongOptions = allMeanings.filter(meaning => meaning !== correctAnswer.meaning);
+            const selectedWrong = wrongOptions.sort(() => Math.random() - 0.5).slice(0, 3);
+            
+            const options = [correctAnswer.meaning, ...selectedWrong];
+            return options.sort(() => Math.random() - 0.5);
+        }
+
+        // Check quiz answer
+        function checkAnswer(selected, correct) {
+            const isCorrect = selected === correct;
+            
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">${isCorrect ? '✅' : '❌'}</div>
+                    <div class="text-2xl font-bold mb-4 ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                        ${isCorrect ? 'Benar!' : 'Salah!'}
+                    </div>
+                    <div class="text-lg text-gray-700 mb-6">
+                        Jawaban yang benar: <strong>${correct}</strong>
+                    </div>
+                    <button onclick="nextQuestion()" 
+                            class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-8 py-3 rounded-xl font-bold hover:from-blue-600 hover:to-purple-600 transition-all duration-300">
+                        ${currentQuizIndex + 1 >= quizData.length ? 'Selesai' : 'Lanjut'} →
+                    </button>
+                </div>
+            `;
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuizIndex++;
+            showQuizQuestion();
+        }
+
+        // End quiz
+        function endQuiz() {
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <div class="text-2xl font-bold text-green-600 mb-4">Kuis Selesai!</div>
+                    <div class="text-lg text-gray-700 mb-6">
+                        Anda telah menyelesaikan ${quizData.length} pertanyaan!
+                    </div>
+                    <button onclick="startQuiz()" 
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-xl font-bold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 mr-4">
+                        Ulangi Kuis 🔄
+                    </button>
+                    <button onclick="location.reload()" 
+                            class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:from-green-600 hover:to-blue-600 transition-all duration-300">
+                        Mulai Lagi 🆕
+                    </button>
+                </div>
+            `;
+        }
+
+        // Initialize app when page loads
+        init();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98226e5894db3e48',t:'MTc1ODM4MjkyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
